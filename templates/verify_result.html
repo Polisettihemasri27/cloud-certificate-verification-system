@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verification Result</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#43cea2,#185a9d);
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:400px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    animation:pop 0.6s ease;
+}
+
+.valid{
+    color:green;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.invalid{
+    color:red;
+    font-size:22px;
+}
+
+.details{
+    text-align:left;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+a{
+    display:inline-block;
+    margin-top:25px;
+    padding:10px 20px;
+    background:#185a9d;
+    color:white;
+    border-radius:10px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+a:hover{
+    background:#144b80;
+    transform:scale(1.05);
+}
+
+@keyframes pop{
+    from{
+        opacity:0;
+        transform:scale(0.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+{% if valid %}
+
+<div class="valid">✅ Certificate is VALID</div>
+
+{% if cert %}
+<div class="details">
+<b>Student Name:</b> {{ cert.student_name }} <br>
+<b>Course:</b> {{ cert.course }} <br>
+<b>Certificate Hash:</b> {{ cert.certificate_hash }} <br>
+<b>Issued By:</b> {{ cert.issued_by }}
+</div>
+{% endif %}
+
+{% else %}
+
+<div class="invalid">❌ Certificate is INVALID</div>
+
+{% endif %}
+
+<a href="/verify">Verify Another</a>
+
+</div>
+
+</body>
+</html>

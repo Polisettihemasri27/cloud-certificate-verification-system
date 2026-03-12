@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background: linear-gradient(-45deg,#667eea,#764ba2,#6dd5fa,#ffffff);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            overflow-x:hidden;
+        }
+
+        @keyframes gradientBG{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        /* Floating Particles */
+        body::before{
+            content:'';
+            position:fixed;
+            width:100%;
+            height:100%;
+            background-image:url("https://www.transparenttextures.com/patterns/cubes.png");
+            opacity:0.15;
+            z-index:-1;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float{
+            from{background-position:0 0;}
+            to{background-position:500px 500px;}
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            text-align:center;
+            padding-top:50px;
+        }
+
+        h1{
+            color:#fff;
+            margin-bottom:10px;
+            font-weight:600;
+        }
+
+        h2{
+            color:#f1f1f1;
+            margin-bottom:25px;
+        }
+
+        /* Certificate Count Badge */
+        .badge{
+            display:inline-block;
+            background:#ffffff30;
+            backdrop-filter:blur(10px);
+            padding:8px 18px;
+            border-radius:20px;
+            color:white;
+            margin-bottom:30px;
+        }
+
+        .card-container{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:30px;
+        }
+
+        /* Glass Card */
+        .card{
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(15px);
+            border-radius:18px;
+            width:300px;
+            padding:25px;
+            color:white;
+            box-shadow:0 8px 32px rgba(0,0,0,0.25);
+            transition:0.4s;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .card:hover{
+            transform:translateY(-10px) scale(1.02);
+            box-shadow:0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .card::after{
+            content:'';
+            position:absolute;
+            top:0;
+            left:-100%;
+            width:100%;
+            height:100%;
+            background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+            transition:0.6s;
+        }
+
+        .card:hover::after{
+            left:100%;
+        }
+
+        .course{
+            margin:15px 0;
+            font-size:18px;
+            font-weight:600;
+        }
+
+        .hash{
+            font-size:11px;
+            opacity:0.7;
+            margin-bottom:15px;
+            word-wrap:break-word;
+        }
+
+        /* Buttons */
+        .btn{
+            display:inline-block;
+            padding:10px 18px;
+            margin:5px;
+            border-radius:10px;
+            text-decoration:none;
+            color:white;
+            font-size:14px;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .btn::before{
+            content:'';
+            position:absolute;
+            width:0;
+            height:100%;
+            left:0;
+            top:0;
+            background:rgba(255,255,255,0.3);
+            transition:0.4s;
+        }
+
+        .btn:hover::before{
+            width:100%;
+        }
+
+        .download{
+            background:#27ae60;
+        }
+
+        .verify{
+            background:#3498db;
+        }
+
+        /* Logout Button */
+        .logout{
+            margin-top:40px;
+            display:inline-block;
+            padding:12px 28px;
+            border-radius:10px;
+            background:#e74c3c;
+            color:white;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .logout:hover{
+            transform:scale(1.05);
+            box-shadow:0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Empty State */
+        .empty{
+            color:white;
+            margin-top:40px;
+            font-size:18px;
+            animation:pulse 1.5s infinite;
+        }
+
+        @keyframes pulse{
+            0%{opacity:0.6;}
+            50%{opacity:1;}
+            100%{opacity:0.6;}
+        }
+
+        /* Responsive */
+        @media(max-width:700px){
+            .card{
+                width:100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Welcome {{ session['username'] }}</h1>
+
+    <div class="badge">
+        Certificates : {{ certificates|length }}
+    </div>
+
+    <h2>Your Certificates</h2>
+
+    <div class="card-container">
+
+        {% if certificates %}
+
+        {% for cert in certificates %}
+
+        <div class="card">
+
+            <h3>{{ cert.student_name }}</h3>
+
+            <div class="course">{{ cert.course }}</div>
+
+            <div class="hash">{{ cert.certificate_hash }}</div>
+
+            <a class="btn download"
+               href="/static/certificates/{{ cert.certificate_hash }}.pdf"
+               target="_blank">
+               Download
+            </a>
+
+            <a class="btn verify" href="/verify">
+                Verify
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+            <div class="empty">No certificates issued yet 🚀</div>
+        {% endif %}
+
+    </div>
+
+    <a class="logout" href="/logout">Logout</a>
+
+</div>
+
+</body>
+</html>
